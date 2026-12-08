@@ -1,0 +1,3 @@
+// Protocol mapping only. Transport must be validated on the target TV and iOS.
+export const samsungKeys={POWER:'KEY_POWER',VOLUME_UP:'KEY_VOLUP',VOLUME_DOWN:'KEY_VOLDOWN',MUTE:'KEY_MUTE',CHANNEL_UP:'KEY_CHUP',CHANNEL_DOWN:'KEY_CHDOWN',UP:'KEY_UP',DOWN:'KEY_DOWN',LEFT:'KEY_LEFT',RIGHT:'KEY_RIGHT',OK:'KEY_ENTER',BACK:'KEY_RETURN',HOME:'KEY_HOME',SOURCE:'KEY_SOURCE',GUIDE:'KEY_GUIDE',PLAY:'KEY_PLAY',PAUSE:'KEY_PAUSE'};
+export function encodeCommand(command){const key=samsungKeys[command];if(!key)throw Error('Comando no disponible');return JSON.stringify({method:'ms.remote.control',params:{Cmd:'Click',DataOfCmd:key,Option:'false',TypeOfRemote:'SendRemoteKey'}});}
