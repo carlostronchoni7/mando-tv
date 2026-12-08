@@ -1,0 +1,1 @@
+export class DemoConnector { async send(command){return {ok:true, message:'Simulación: '+command};} }
